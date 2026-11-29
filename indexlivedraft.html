@@ -878,7 +878,7 @@
         }
 
         // Verifica si estamos dentro del horario de culto o prueba en Aberdeen, MD (America/New_York)
-        // Domingos: 10:30 AM - 1:30 PM | Martes (Prueba): 6:55 PM - 8:45 PM | Miércoles: 6:55 PM - 8:45 PM
+        // Domingos: 10:30 AM - 1:30 PM | Miércoles: 6:55 PM - 8:45 PM
         function isChurchServiceTime() {
             try {
                 const nowNY = new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" }));
@@ -886,10 +886,9 @@
                 const mins = nowNY.getHours() * 60 + nowNY.getMinutes();
 
                 const isSundayService = (day === 0 && mins >= (10 * 60 + 30) && mins <= (13 * 60 + 30));
-                const isTuesdayTest = (day === 2 && mins >= (18 * 60 + 55) && mins <= (20 * 60 + 45));
                 const isWednesdayService = (day === 3 && mins >= (18 * 60 + 55) && mins <= (20 * 60 + 45));
 
-                return isSundayService || isTuesdayTest || isWednesdayService;
+                return isSundayService || isWednesdayService;
             } catch (e) {
                 return false;
             }
