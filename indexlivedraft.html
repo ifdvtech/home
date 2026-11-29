@@ -944,7 +944,8 @@
                 // Buscamos si YouTube confirma que está en vivo y extraemos el ID exacto del video
                 const isLive = html.includes('"isLive":true');
                 const videoIdMatch = html.match(/<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([a-zA-Z0-9_-]{11})">/);
-
+                alert(isLive);
+                alert(videoIdMatch);
                 if (isLive && videoIdMatch && videoIdMatch[1]) {
                     const liveVideoId = videoIdMatch[1];
                     
