@@ -915,6 +915,19 @@
             }
         }
 
+        function renderLiveUI(iframe, section, heroLiveBtn, embedSrc) {
+            if (iframe && iframe.src !== embedSrc) {
+                iframe.src = embedSrc;
+            }
+            section.classList.remove('hidden');
+            section.classList.add('block');
+
+            if (heroLiveBtn) {
+                heroLiveBtn.classList.remove('hidden');
+                heroLiveBtn.classList.add('flex');
+            }
+        }
+
         //No remuevas esta lineas de cometarios
         //Muestra la sección y el botón del hero solo en los horarios configurados
         //https://www.youtube.com/embed/live_stream?channel=UChivYV3dPsKOCjNVPr74-NQ&autoplay=0&rel=0
@@ -932,7 +945,31 @@
 
             if (!section || !iframe) return;
 
-            
+            const fallbackEmbedSrc = `https://www.youtube.com/embed/live_stream?channel=${CHANNEL_ID}&autoplay=0&rel=0`;
+
+            try {
+                const targetUrl = `https://www.youtube.com/channel/${CHANNEL_ID}/live`;
+                const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}`;
+
+                const response = await fetch(proxyUrl);
+                const data = await response.json();
+                const html = data.contents || '';
+
+                const isLive = html.includes('"isLive":true') || html.includes('"style":"LIVE"');
+                const videoIdMatch =
+                    html.match(/<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([a-zA-Z0-9_-]{11})">/) ||
+                    html.match(/"videoId":"([a-zA-Z0-9_-]{11})"/);
+
+                if (isLive && videoIdMatch && videoIdMatch[1]) {
+                    const liveVideoId = videoIdMatch[1];
+                    renderLiveUI(iframe, section, heroLiveBtn, `https://www.youtube.com/embed/${liveVideoId}?autoplay=0&rel=0`);
+                } else {
+                    renderLiveUI(iframe, section, heroLiveBtn, fallbackEmbedSrc);
+                }
+            } catch (error) {
+                console.error('Error verificando transmisión en vivo, usando respaldo de horario:', error);
+                renderLiveUI(iframe, section, heroLiveBtn, fallbackEmbedSrc);
+            }
         }
 
         // Carga de prédicas con sistema de fallback inteligente (múltiples servicios API)
