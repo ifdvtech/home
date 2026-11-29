@@ -854,7 +854,7 @@
             <div class="border-t border-slate-800 pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-4">
                 <p>&copy; 2026 Iglesia Fuente de Vida — Iglesia de la Familia. Todos los derechos reservados.</p>
                 <p>Aberdeen, Maryland</p>
-                <p>V1.4</p>
+                <p>V1.5</p>
             </div>
         </div>
     </footer>
@@ -884,7 +884,7 @@
                 const day = nowNY.getDay(); // 0 = Domingo, 2 = Martes, 3 = Miércoles
                 const mins = nowNY.getHours() * 60 + nowNY.getMinutes();
 
-                const isSundayService = (day === 0 && mins >= (10 * 60 + 30) && mins <= (13 * 60 + 30));
+                const isSundayService = (day === 0 && mins >= (10 * 60 + 30) && mins <= (14 * 60 + 30));
                 const isTuesdayTest = (day === 2 && mins >= (18 * 60 + 55) && mins <= (20 * 60 + 45));
                 const isWednesdayService = (day === 3 && mins >= (18 * 60 + 55) && mins <= (20 * 60 + 45));
 
@@ -929,14 +929,17 @@
         }
 
         async function fetchLiveHtmlWithFallback(targetUrl) {
+            const cacheBuster = `_=${Date.now()}`;
+            const urlWithTs = `${targetUrl}?${cacheBuster}`;
             const proxies = [
-                `https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}`,
-                `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`
+                `https://api.allorigins.win/get?url=${encodeURIComponent(urlWithTs)}`,
+                `https://corsproxy.io/?${encodeURIComponent(urlWithTs)}`,
+                `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(urlWithTs)}`
             ];
 
             for (const url of proxies) {
                 try {
-                    const response = await fetch(url);
+                    const response = await fetch(url, { cache: "no-store" });
                     if (!response.ok) continue;
                     const contentType = response.headers.get("content-type") || "";
                     if (contentType.includes("application/json")) {
@@ -970,24 +973,30 @@
 
             if (!section || !iframe) return;
 
-            const fallbackEmbedSrc = `https://www.youtube.com/embed/live_stream?channel=${CHANNEL_ID}&autoplay=0&rel=0`;
-            renderLiveUI(iframe, section, heroLiveBtn, fallbackEmbedSrc);
-
             try {
                 const targetUrl = `https://www.youtube.com/channel/${CHANNEL_ID}/live`;
                 const html = await fetchLiveHtmlWithFallback(targetUrl);
 
-                const isLive = html.includes('"isLive":true') || html.includes('"style":"LIVE"');
+                // Verifica explícitamente que exista una transmisión activa y que no haya finalizado
+                const isActivelyLive =
+                    html.includes('"isLive":true') &&
+                    !html.includes('"isLive":false') &&
+                    !html.includes('"endTimestamp"');
+
                 const videoIdMatch =
                     html.match(/<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([a-zA-Z0-9_-]{11})">/) ||
                     html.match(/"videoId":"([a-zA-Z0-9_-]{11})"/);
 
-                if (isLive && videoIdMatch && videoIdMatch[1]) {
+                if (isActivelyLive && videoIdMatch && videoIdMatch[1]) {
                     const liveVideoId = videoIdMatch[1];
                     renderLiveUI(iframe, section, heroLiveBtn, `https://www.youtube.com/embed/${liveVideoId}?autoplay=0&rel=0`);
+                } else {
+                    // No está transmitiendo actualmente (ya terminó o aún no empieza): ocultar todo
+                    hideLiveSectionCompletely();
                 }
             } catch (error) {
-                console.error('Error verificando transmisión en vivo, se mantiene el embed del canal:', error);
+                console.error('Error verificando transmisión en vivo:', error);
+                hideLiveSectionCompletely();
             }
         }
 
@@ -1116,6 +1125,13 @@
             hideLiveSectionCompletely();
             if (isChurchServiceTime()) {
                 showLiveSection();
+                setInterval(() => {
+                    if (isChurchServiceTime()) {
+                        showLiveSection();
+                    } else {
+                        hideLiveSectionCompletely();
+                    }
+                }, 45000);
             }
             cargarGridPredicas();
         });
