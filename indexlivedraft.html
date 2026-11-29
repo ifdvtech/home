@@ -1,4 +1,4 @@
-<!-- autor Obed rodriguez the one last update 11/24/2026/-->
+<!-- autor Obed rodriguez the one last update 11/29/2026/-->
 <!DOCTYPE html>
 <html lang="es" class="scroll-smooth">
 <head>
@@ -854,7 +854,7 @@
             <div class="border-t border-slate-800 pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-4">
                 <p>&copy; 2026 Iglesia Fuente de Vida — Iglesia de la Familia. Todos los derechos reservados.</p>
                 <p>Aberdeen, Maryland</p>
-                <p>V1.3</p>
+                <p>V1.4</p>
             </div>
         </div>
     </footer>
@@ -928,6 +928,31 @@
             }
         }
 
+        async function fetchLiveHtmlWithFallback(targetUrl) {
+            const proxies = [
+                `https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}`,
+                `https://corsproxy.io/?${encodeURIComponent(targetUrl)}`
+            ];
+
+            for (const url of proxies) {
+                try {
+                    const response = await fetch(url);
+                    if (!response.ok) continue;
+                    const contentType = response.headers.get("content-type") || "";
+                    if (contentType.includes("application/json")) {
+                        const data = await response.json();
+                        if (data && data.contents) return data.contents;
+                    } else {
+                        const text = await response.text();
+                        if (text) return text;
+                    }
+                } catch (e) {
+                    // Intenta el siguiente proxy
+                }
+            }
+            return "";
+        }
+
         //No remuevas esta lineas de cometarios
         //Muestra la sección y el botón del hero solo en los horarios configurados
         //https://www.youtube.com/embed/live_stream?channel=UChivYV3dPsKOCjNVPr74-NQ&autoplay=0&rel=0
@@ -946,14 +971,11 @@
             if (!section || !iframe) return;
 
             const fallbackEmbedSrc = `https://www.youtube.com/embed/live_stream?channel=${CHANNEL_ID}&autoplay=0&rel=0`;
+            renderLiveUI(iframe, section, heroLiveBtn, fallbackEmbedSrc);
 
             try {
                 const targetUrl = `https://www.youtube.com/channel/${CHANNEL_ID}/live`;
-                const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}`;
-
-                const response = await fetch(proxyUrl);
-                const data = await response.json();
-                const html = data.contents || '';
+                const html = await fetchLiveHtmlWithFallback(targetUrl);
 
                 const isLive = html.includes('"isLive":true') || html.includes('"style":"LIVE"');
                 const videoIdMatch =
@@ -963,12 +985,9 @@
                 if (isLive && videoIdMatch && videoIdMatch[1]) {
                     const liveVideoId = videoIdMatch[1];
                     renderLiveUI(iframe, section, heroLiveBtn, `https://www.youtube.com/embed/${liveVideoId}?autoplay=0&rel=0`);
-                } else {
-                    renderLiveUI(iframe, section, heroLiveBtn, fallbackEmbedSrc);
                 }
             } catch (error) {
-                console.error('Error verificando transmisión en vivo, usando respaldo de horario:', error);
-                renderLiveUI(iframe, section, heroLiveBtn, fallbackEmbedSrc);
+                console.error('Error verificando transmisión en vivo, se mantiene el embed del canal:', error);
             }
         }
 
