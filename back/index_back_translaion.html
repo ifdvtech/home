@@ -42,7 +42,7 @@
     <style>
         .hero-gradient {
             background: linear-gradient(135deg, rgba(14, 51, 104, 0.94) 0%, rgba(21, 75, 152, 0.88) 100%),
-                        url('assets/images/hero/hero_bg.jpg') center/cover no-repeat;
+                        url('assets/images/hero/bg_hero.jpg') center/cover no-repeat;
         }
         .gp-card-shadow {
             box-shadow: 0 10px 30px -5px rgba(21, 75, 152, 0.08), 0 4px 12px -2px rgba(21, 75, 152, 0.04);
@@ -889,7 +889,7 @@
 
                 ultimos6.forEach((video) => {
                     const videoId = video.videoId || (video.link.includes('v=') ? video.link.split('v=')[1] : '');
-                    const thumbnail = videoId ? `https://img.youtube.com/vi/${videoId}/hqdefault.jpg` : 'assets/images/hero/hero_bg.jpg';
+                    const thumbnail = videoId ? `https://img.youtube.com/vi/${videoId}/hqdefault.jpg` : 'assets/images/hero/bg_hero.jpg';
                     const fechaPub = video.pubDate ? new Date(video.pubDate).toLocaleDateString('es-ES', { year: 'numeric', month: 'short', day: 'numeric' }) : '';
 
                     const tarjeta = `
