@@ -44,7 +44,7 @@
         #inicio.hero-gradient {
             background-color: #0E3368 !important;
             background-image: linear-gradient(135deg, rgba(14, 51, 104, 0.94) 0%, rgba(21, 75, 152, 0.88) 100%),
-                              url('assets/images/hero/hero_bg.jpg') !important;
+                              url('assets/images/hero/bg_hero.jpg') !important;
             background-position: center !important;
             background-size: cover !important;
             background-repeat: no-repeat !important;
@@ -1194,7 +1194,7 @@
 
                 ultimos6.forEach((video) => {
                     const videoId = video.videoId || (video.link.includes('v=') ? video.link.split('v=')[1] : '');
-                    const thumbnail = videoId ? `https://img.youtube.com/vi/${videoId}/hqdefault.jpg` : 'assets/images/hero/hero_bg.jpg';
+                    const thumbnail = videoId ? `https://img.youtube.com/vi/${videoId}/hqdefault.jpg` : 'assets/images/hero/bg_hero.jpg';
                     const fechaPub = video.pubDate ? new Date(video.pubDate).toLocaleDateString('es-ES', { year: 'numeric', month: 'short', day: 'numeric' }) : '';
 
                     const tarjeta = `
