@@ -94,8 +94,13 @@
             <div class="flex justify-between h-24 items-center">
                 
                 <!-- Logo Agrandado -->
-                <a href="#" class="flex items-center group py-2">
-                    <img src="assets/images/logo/logo_rgb.png" alt="Fuente de Vida - Iglesia de la familia" class="h-16 sm:h-20 w-auto object-contain transition-transform group-hover:scale-105" />
+                <a href="#" aria-label="Fuente de Vida" translate="no" class="notranslate flex items-center group py-2">
+                    <span 
+                        role="img" 
+                        aria-hidden="true"
+                        class="block h-16 sm:h-20 w-48 sm:w-60 bg-contain bg-left bg-no-repeat transition-transform group-hover:scale-105"
+                        style="background-image: url('assets/images/logo/logo_rgb.png');">
+                    </span>
                 </a>
 
                 <!-- Desktop Menu Nav Links (Enlaces de navegación principales) -->
@@ -157,13 +162,16 @@
             </div>
             
             <h1 class="font-heading text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight mb-3 leading-tight">
-                Fuente de <span class="text-brand-green">Vida</span>
+                <bdi translate="no" data-notranslate="true" class="notranslate">
+                    Fuente de <span class="text-brand-green">Vida</span>
+                </bdi>
             </h1>
             
             <p class="font-heading text-2xl sm:text-3xl text-slate-100 font-bold mb-6">
-                Iglesia de la Familia
+                <bdi translate="no" data-notranslate="true" class="notranslate">
+                    Iglesia de la Familia
+                </bdi>
             </p>
-
             <p class="text-slate-200 text-base sm:text-lg max-w-3xl mx-auto mb-10 font-normal leading-relaxed">
                 Un lugar donde la gracia de Dios fluye como un río de vida. Declaramos salvación, renovación y esperanza para todos los hogares de nuestra comunidad.
             </p>
@@ -807,14 +815,18 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6">
             <div class="grid grid-cols-1 md:grid-cols-4 gap-8 mb-12">
                 <div class="space-y-4">
-                    <div class="bg-white p-2 rounded-xl inline-block">
-                        <img src="assets/images/logo/logo_rgb.png" alt="Fuente de Vida Logo" class="h-12 w-auto object-contain" />
+                    <div class="bg-white p-2 rounded-xl inline-block" translate="no" class="notranslate">
+                        <span 
+                            role="img" 
+                            aria-hidden="true"
+                            class="block h-12 w-36 bg-contain bg-left bg-no-repeat"
+                            style="background-image: url('assets/images/logo/logo_rgb.png');">
+                        </span>
                     </div>
                     <p class="text-xs text-slate-400 leading-relaxed">
                         Una iglesia comprometida con llevar el Evangelio de Jesucristo a las familias de Aberdeen y Harford County, Maryland.
                     </p>
                 </div>
-
                 <div>
                     <h5 class="font-heading font-bold text-white text-base mb-4">Navegación</h5>
                     <ul class="space-y-2 text-xs text-slate-400">
