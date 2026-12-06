@@ -1,4 +1,4 @@
-<!-- autor Obed rodriguez the one last update 11/13/2026/-->
+<!-- autor Obed rodriguez the one last update 11/29/2026/-->
 <!DOCTYPE html>
 <html lang="es" class="scroll-smooth">
 <head>
@@ -57,9 +57,9 @@
             animation: pulse-ring 2s infinite;
         }
         @keyframes pulse-ring {
-            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(140, 198, 63, 0.7); }
-            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(140, 198, 63, 0); }
-            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(140, 198, 63, 0); }
+            0% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+            70% { transform: scale(1); box-shadow: 0 0 0 10px rgba(239, 68, 68, 0); }
+            100% { transform: scale(0.95); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
         }
         .water-wave-bg {
             background-image: radial-gradient(#C4C7E7 0.75px, transparent 0.75px);
@@ -125,14 +125,14 @@
                     </span>
                 </a>
 
-                <!-- Desktop Menu Nav Links -->
+                <!-- Desktop Menu Nav Links (Enlaces de navegación principales) -->
                 <div class="hidden lg:flex items-center gap-4 xl:gap-5 font-medium text-slate-700 text-xs xl:text-sm">
                     <a href="#inicio" class="hover:text-brand-blue transition py-2 border-b-2 border-brand-green font-semibold text-brand-blue">Inicio</a>
                     <a href="#nosotros" class="hover:text-brand-blue transition py-2 border-b-2 border-transparent hover:border-brand-green">Nosotros</a>
                     <a href="#creencias" class="hover:text-brand-blue transition py-2 border-b-2 border-transparent hover:border-brand-green">Creencias</a>
                     <a href="#horarios" class="hover:text-brand-blue transition py-2 border-b-2 border-transparent hover:border-brand-green">Horarios</a>
                     <a href="#ministerios" class="hover:text-brand-blue transition py-2 border-b-2 border-transparent hover:border-brand-green">Ministerios</a>
-                    <a href="#sermones" class="hover:text-brand-blue transition py-2 border-b-2 border-transparent hover:border-brand-green">Predicas</a>
+                    <a href="#sermones" class="hover:text-brand-blue transition py-2 border-b-2 border-transparent hover:border-brand-green">Prédicas</a>
                     <a href="#visitanos" class="hover:text-brand-blue transition py-2 border-b-2 border-transparent hover:border-brand-green">Visítanos</a>
                 </div>
 
@@ -183,7 +183,7 @@
             <a href="#creencias" onclick="toggleMobileMenu()" class="block py-2 text-slate-600 hover:text-brand-blue border-b border-slate-100">Creencias</a>
             <a href="#horarios" onclick="toggleMobileMenu()" class="block py-2 text-slate-600 hover:text-brand-blue border-b border-slate-100">Horarios y Servicios</a>
             <a href="#ministerios" onclick="toggleMobileMenu()" class="block py-2 text-slate-600 hover:text-brand-blue border-b border-slate-100">Ministerios</a>
-            <a href="#sermones" onclick="toggleMobileMenu()" class="block py-2 text-slate-600 hover:text-brand-blue border-b border-slate-100">Transmisiones y Prédicas</a>
+            <a href="#sermones" onclick="toggleMobileMenu()" class="block py-2 text-slate-600 hover:text-brand-blue border-b border-slate-100">Prédicas Recientes</a>
             <a href="#donaciones" onclick="toggleMobileMenu()" class="block py-2 text-slate-600 hover:text-brand-blue border-b border-slate-100">Ofrendas y Diezmos</a>
             <a href="#visitanos" onclick="toggleMobileMenu()" class="block py-2 text-slate-600 hover:text-brand-blue border-b border-slate-100">Ubicación y Visita</a>
             <a href="#contactanos" onclick="toggleMobileMenu()" class="block py-2 text-slate-600 hover:text-brand-blue">Contáctanos</a>
@@ -203,19 +203,26 @@
                 <i class="fa-solid fa-house-chimney-window text-brand-green"></i> Bienvenidos a tu casa de fe en Aberdeen, MD
             </div>
             
-            <h1 translate="no" data-notranslate="true" class="notranslate font-heading text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight mb-3 leading-tight text-white">
-                Fuente de <span class="text-brand-green">Vida</span>
+            <h1 class="font-heading text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight mb-3 leading-tight text-white">
+                <bdi translate="no" data-notranslate="true" class="notranslate">
+                    Fuente de <span class="text-brand-green">Vida</span>
+                </bdi>
             </h1>
             
-            <p translate="no" data-notranslate="true" class="notranslate font-heading text-2xl sm:text-3xl text-slate-100 font-bold mb-6">
-                Iglesia de la Familia
+            <p class="font-heading text-2xl sm:text-3xl text-slate-100 font-bold mb-6">
+                <bdi translate="no" data-notranslate="true" class="notranslate">
+                    Iglesia de la Familia
+                </bdi>
             </p>
-
             <p class="text-slate-200 text-base sm:text-lg max-w-3xl mx-auto mb-10 font-normal leading-relaxed">
                 Un lugar donde la gracia de Dios fluye como un río de vida. Declaramos salvación, renovación y esperanza para todos los hogares de nuestra comunidad.
             </p>
 
             <div class="flex flex-col sm:flex-row items-center justify-center gap-4">
+                <a id="heroLiveBtn" href="#transmision" class="hidden w-full sm:w-auto bg-red-600 hover:bg-red-700 text-white px-8 py-4 rounded-xl font-bold text-base transition duration-200 shadow-lg hover:shadow-xl items-center justify-center gap-3">
+                    <span class="w-2.5 h-2.5 bg-white rounded-full animate-ping inline-block"></span>
+                    <span>Ver Servicio En Vivo</span>
+                </a>
                 <a href="#horarios" class="w-full sm:w-auto bg-brand-green hover:bg-brand-greenHover text-white px-8 py-4 rounded-xl font-bold text-base transition duration-200 shadow-lg hover:shadow-xl flex items-center justify-center gap-3">
                     <i class="fa-regular fa-calendar-check"></i> Horarios de Servicio
                 </a>
@@ -432,7 +439,7 @@
                     </div>
                     <div class="border-t border-slate-100 pt-4 flex items-center justify-between text-xs text-slate-500">
                         <span><i class="fa-solid fa-child mr-1 text-brand-green"></i> Escuela Infantil</span>
-                        <span><i class="fa-solid fa-video mr-1 text-brand-blue"></i> En Vivo</span>
+                        <span class="text-brand-blue font-semibold"><i class="fa-solid fa-video mr-1"></i> Transmisión</span>
                     </div>
                 </div>
 
@@ -564,6 +571,54 @@
         </div>
     </section>
 
+    <!-- Live Stream Section -->
+    <section id="transmision" class="hidden py-16 bg-gradient-to-b from-brand-blueDark to-brand-navyDark text-white border-b border-white/10">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6">
+            <div class="text-center max-w-2xl mx-auto mb-8">
+                <div class="inline-flex items-center gap-2.5 bg-red-600/20 border border-red-500/40 text-red-400 text-xs font-bold px-4 py-1.5 rounded-full mb-3 uppercase tracking-wider">
+                    <span class="w-2.5 h-2.5 bg-red-500 rounded-full pulse-live"></span>
+                    <span>En Vivo Ahora</span>
+                </div>
+                <h2 class="font-heading text-2xl sm:text-4xl font-extrabold">
+                    Nuestro Servicio y <span class="text-brand-green">Transmisión</span>
+                </h2>
+                <p class="text-slate-300 text-xs sm:text-sm mt-2">
+                    Estamos transmitiendo en vivo desde Aberdeen, MD. Únete a nosotros en adoración y Palabra.
+                </p>
+            </div>
+
+            <div class="bg-slate-900 rounded-2xl p-2 sm:p-3 border border-slate-700/80 shadow-2xl">
+                <div class="relative w-full aspect-video rounded-xl overflow-hidden bg-black">
+                    <iframe 
+                        id="streamIframe"
+                        class="absolute inset-0 w-full h-full"
+                        src="" 
+                        title="Iglesia Fuente de Vida - Transmisión en Vivo"
+                        frameborder="0" 
+                        referrerpolicy="strict-origin-when-cross-origin"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" 
+                        allowfullscreen>
+                    </iframe>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-between gap-3 pt-4 px-2 pb-1 text-xs text-slate-300">
+                    <div class="flex items-center gap-2">
+                        <i class="fa-solid fa-circle-info text-brand-green"></i>
+                        <span>Si prefieres verlo en otra ventana:</span>
+                    </div>
+                    <div class="flex items-center gap-2 shrink-0">
+                        <a href="https://www.youtube.com/@iglesiafuentedevidamarylan3326/streams" target="_blank" class="bg-red-600 hover:bg-red-700 text-white font-bold px-3.5 py-2 rounded-lg transition flex items-center gap-1.5">
+                            <i class="fa-brands fa-youtube"></i> YouTube
+                        </a>
+                        <a href="https://www.facebook.com/IglesiaFuentedeVidaMaryland/live_videos/" target="_blank" class="bg-[#1877F2] hover:bg-[#145dbf] text-white font-bold px-3.5 py-2 rounded-lg transition flex items-center gap-1.5">
+                            <i class="fa-brands fa-facebook"></i> Facebook
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Sermon & Media Section -->
     <section id="sermones" class="py-16 bg-brand-navyDark text-white">
         <div class="max-w-5xl mx-auto px-4 sm:px-6">
@@ -668,7 +723,7 @@
         </div>
     </section>
 
-    <!-- SECCIÓN 1: Planifica tu Visita -->
+    <!-- SECCIÓN 1: Planifica tu Visita (Ubicación, Mapa y Redes Sociales) -->
     <section id="visitanos" class="py-20 bg-slate-200/70 border-t border-slate-300">
         <div class="max-w-7xl mx-auto px-4 sm:px-6">
             <div class="text-center max-w-3xl mx-auto mb-16">
@@ -853,7 +908,7 @@
             <div class="border-t border-slate-800 pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-slate-500 gap-4">
                 <p>&copy; 2026 <span translate="no" class="notranslate">Iglesia Fuente de Vida — Iglesia de la Familia</span>. Todos los derechos reservados.</p>
                 <p>Aberdeen, Maryland</p>
-                <p>V1.0</p>
+                <p>V1.6</p>
             </div>
         </div>
     </footer>
@@ -907,6 +962,9 @@
     <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit" translate="no"></script>
 
     <script translate="no">
+        const CHANNEL_ID = "UChivYV3dPsKOCjNVPr74-NQ";
+        const LIVE_STATUS_URL = "./live-status.json";
+
         function toggleMobileMenu() {
             const menu = document.getElementById('mobileMenu');
             const icon = document.getElementById('mobileMenuIcon');
@@ -921,10 +979,115 @@
             }
         }
 
+        // Verifica si es domingo de 11:00 AM a 1:30 PM en Aberdeen, MD (America/New_York)
+        function isChurchServiceTime() {
+            try {
+                const nowNY = new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" }));
+                const day = nowNY.getDay(); // 0 = Domingo
+                const mins = nowNY.getHours() * 60 + nowNY.getMinutes();
+
+                const startMins = 11 * 60;       // 11:00 AM
+                const endMins = 13 * 60 + 30;  // 1:30 PM
+
+                return day === 0 && mins >= startMins && mins <= endMins;
+            } catch (e) {
+                return false;
+            }
+        }
+
+        // Oculta por completo la sección y el botón en vivo del hero
+        function hideLiveSectionCompletely() {
+            const section = document.getElementById('transmision');
+            const iframe = document.getElementById('streamIframe');
+            const heroLiveBtn = document.getElementById('heroLiveBtn');
+
+            if (section) {
+                section.classList.add('hidden');
+                section.classList.remove('block');
+            }
+            if (iframe) {
+                iframe.onload = null;
+                iframe.onerror = null;
+                iframe.src = '';
+            }
+            if (heroLiveBtn) {
+                heroLiveBtn.classList.add('hidden');
+                heroLiveBtn.classList.remove('flex');
+            }
+        }
+
+        function renderLiveUI(iframe, section, heroLiveBtn, embedSrc) {
+            if (iframe && iframe.src !== embedSrc) {
+                iframe.src = embedSrc;
+            }
+            section.classList.remove('hidden');
+            section.classList.add('block');
+
+            if (heroLiveBtn) {
+                heroLiveBtn.classList.remove('hidden');
+                heroLiveBtn.classList.add('flex');
+            }
+        }
+
+        async function getLiveOverrideConfig() {
+            try {
+                const res = await fetch(`${LIVE_STATUS_URL}?_=${Date.now()}`, {
+                    cache: "no-store"
+                });
+                if (!res.ok) return { mode: "auto", videoId: "" };
+                const cfg = await res.json();
+                return {
+                    mode: ["auto", "on", "off"].includes(cfg.mode) ? cfg.mode : "auto",
+                    videoId: typeof cfg.videoId === "string" ? cfg.videoId.trim() : ""
+                };
+            } catch (e) {
+                return { mode: "auto", videoId: "" };
+            }
+        }
+
+        //No remuevas esta lineas de cometarios
+        //Muestra la sección y el botón del hero solo en los horarios configurados
+        //https://www.youtube.com/embed/live_stream?channel=UChivYV3dPsKOCjNVPr74-NQ&autoplay=0&rel=0
+        //https://www.youtube.com/channel/UChivYV3dPsKOCjNVPr74-NQ/live
+        //https://www.youtube.com/@iglesiafuentedevidamarylan3326/streams
+        async function showLiveSection() {
+            const section = document.getElementById('transmision');
+            const iframe = document.getElementById('streamIframe');
+            const heroLiveBtn = document.getElementById('heroLiveBtn');
+
+            if (!section || !iframe) return;
+
+            const config = await getLiveOverrideConfig();
+
+            if (config.mode === "off") {
+                hideLiveSectionCompletely();
+                return;
+            }
+
+            if (config.mode === "on") {
+                const manualSrc = config.videoId
+                    ? `https://www.youtube.com/embed/${config.videoId}?autoplay=0&rel=0`
+                    : `https://www.youtube.com/embed/live_stream?channel=${CHANNEL_ID}&autoplay=0&rel=0`;
+                renderLiveUI(iframe, section, heroLiveBtn, manualSrc);
+                return;
+            }
+
+            // Modo "auto": solo se activa los domingos de 11:00 AM a 1:30 PM usando live-status.json
+            if (!isChurchServiceTime()) {
+                hideLiveSectionCompletely();
+                return;
+            }
+
+            const autoSrc = config.videoId
+                ? `https://www.youtube.com/embed/${config.videoId}?autoplay=0&rel=0`
+                : `https://www.youtube.com/embed/live_stream?channel=${CHANNEL_ID}&autoplay=0&rel=0`;
+
+            renderLiveUI(iframe, section, heroLiveBtn, autoSrc);
+        }
+
         // Carga de prédicas con sistema de fallback inteligente (múltiples servicios API)
         async function cargarGridPredicas() {
-            const channelId = "UChivYV3dPsKOCjNVPr74-NQ";
-            const rssUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${channelId}`;
+            const rssUrl = `https://www.youtube.com/feeds/videos.xml?channel_id=${CHANNEL_ID}`;
             const contenedor = document.getElementById('listaPredicasGrid');
 
             const apiEndpoints = [
@@ -1026,24 +1189,32 @@
                     </a>
 
                     <a href="https://www.youtube.com/@iglesiafuentedevidamarylan3326/videos" target="_blank" class="bg-slate-900 rounded-xl overflow-hidden border border-slate-800 shadow-md group hover:border-brand-green transition duration-300 flex items-center p-4 gap-4">
-                        <div class="w-12 h-12 bg-brand-blue/20 text-brand-blue rounded-xl flex items-center justify-center text-xl shrink-0 group-hover:scale-110 transition">
-                            <i class="fa-solid fa-video"></i>
+                        <div class="w-12 h-12 bg-brand-green/20 text-brand-green rounded-xl flex items-center justify-center text-xl shrink-0 group-hover:scale-110 transition">
+                            <i class="fa-solid fa-play"></i>
                         </div>
                         <div class="flex flex-col justify-between flex-grow min-w-0">
                             <div>
-                                <span class="text-brand-green text-[10px] uppercase font-bold tracking-wider block mb-0.5">Biblioteca de Prédicas</span>
+                                <span class="text-brand-green text-[10px] uppercase font-bold tracking-wider block mb-0.5">Archivo de Prédicas</span>
                                 <h4 class="font-heading font-bold text-xs sm:text-sm text-slate-100 group-hover:text-brand-green transition truncate">
-                                    Todos los Mensajes y Estudios Bíblicos
+                                    Todos los Mensajes y Predicaciones
                                 </h4>
                             </div>
-                            <span class="text-xs text-slate-400 mt-1 flex items-center gap-1">Ver catálogo de videos &rarr;</span>
+                            <span class="text-xs text-slate-400 mt-1 flex items-center gap-1">Explorar canal completo &rarr;</span>
                         </div>
                     </a>
                 `;
             }
         }
 
-        document.addEventListener("DOMContentLoaded", cargarGridPredicas);
+        document.addEventListener("DOMContentLoaded", () => {
+            hideLiveSectionCompletely();
+            showLiveSection();
+            setInterval(() => {
+                showLiveSection();
+            }, 45000);
+            cargarGridPredicas();
+        });
     </script>
+
 </body>
 </html>
