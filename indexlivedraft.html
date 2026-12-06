@@ -979,18 +979,17 @@
             }
         }
 
-        // Verifica si estamos dentro del horario de culto o prueba en Aberdeen, MD (America/New_York)
-        // Domingos: 10:30 AM - 1:30 PM | Miércoles: 6:55 PM - 8:45 PM
+        // Verifica si es domingo de 11:00 AM a 1:30 PM en Aberdeen, MD (America/New_York)
         function isChurchServiceTime() {
             try {
                 const nowNY = new Date(new Date().toLocaleString("en-US", { timeZone: "America/New_York" }));
-                const day = nowNY.getDay(); // 0 = Domingo, 2 = Martes, 3 = Miércoles
+                const day = nowNY.getDay(); // 0 = Domingo
                 const mins = nowNY.getHours() * 60 + nowNY.getMinutes();
 
-                const isSundayService = (day === 0 && mins >= (10 * 60 + 30) && mins <= (13 * 60 + 30));
-                const isWednesdayService = (day === 3 && mins >= (18 * 60 + 55) && mins <= (20 * 60 + 45));
+                const startMins = 11 * 60;       // 11:00 AM
+                const endMins = 13 * 60 + 30;  // 1:30 PM
 
-                return isSundayService || isWednesdayService;
+                return day === 0 && mins >= startMins && mins <= endMins;
             } catch (e) {
                 return false;
             }
@@ -1046,34 +1045,6 @@
             }
         }
 
-        async function fetchLiveHtmlWithFallback(targetUrl) {
-            const cacheBuster = `_=${Date.now()}`;
-            const urlWithTs = `${targetUrl}?${cacheBuster}`;
-            const proxies = [
-                `https://api.allorigins.win/get?url=${encodeURIComponent(urlWithTs)}`,
-                `https://corsproxy.io/?${encodeURIComponent(urlWithTs)}`,
-                `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(urlWithTs)}`
-            ];
-
-            for (const url of proxies) {
-                try {
-                    const response = await fetch(url, { cache: "no-store" });
-                    if (!response.ok) continue;
-                    const contentType = response.headers.get("content-type") || "";
-                    if (contentType.includes("application/json")) {
-                        const data = await response.json();
-                        if (data && data.contents) return data.contents;
-                    } else {
-                        const text = await response.text();
-                        if (text) return text;
-                    }
-                } catch (e) {
-                    // Intenta el siguiente proxy
-                }
-            }
-            return "";
-        }
-
         //No remuevas esta lineas de cometarios
         //Muestra la sección y el botón del hero solo en los horarios configurados
         //https://www.youtube.com/embed/live_stream?channel=UChivYV3dPsKOCjNVPr74-NQ&autoplay=0&rel=0
@@ -1101,40 +1072,17 @@
                 return;
             }
 
+            // Modo "auto": solo se activa los domingos de 11:00 AM a 1:30 PM usando live-status.json
             if (!isChurchServiceTime()) {
                 hideLiveSectionCompletely();
                 return;
             }
 
-            try {
-                const targetUrl = `https://www.youtube.com/channel/${CHANNEL_ID}/live`;
-                const html = await fetchLiveHtmlWithFallback(targetUrl);
+            const autoSrc = config.videoId
+                ? `https://www.youtube.com/embed/${config.videoId}?autoplay=0&rel=0`
+                : `https://www.youtube.com/embed/live_stream?channel=${CHANNEL_ID}&autoplay=0&rel=0`;
 
-                const isActivelyLive =
-                    html.includes('"isLive":true') &&
-                    !html.includes('"isLive":false') &&
-                    !html.includes('"endTimestamp"');
-
-                const videoIdMatch =
-                    html.match(/<link rel="canonical" href="https:\/\/www\.youtube\.com\/watch\?v=([a-zA-Z0-9_-]{11})">/) ||
-                    html.match(/"videoId":"([a-zA-Z0-9_-]{11})"/);
-
-                const detectedId = config.videoId || (videoIdMatch && videoIdMatch[1]) || "";
-
-                if (isActivelyLive && detectedId) {
-                    renderLiveUI(
-                        iframe,
-                        section,
-                        heroLiveBtn,
-                        `https://www.youtube.com/embed/${detectedId}?autoplay=0&rel=0`
-                    );
-                } else {
-                    hideLiveSectionCompletely();
-                }
-            } catch (error) {
-                console.error('Error verificando transmisión en vivo:', error);
-                hideLiveSectionCompletely();
-            }
+            renderLiveUI(iframe, section, heroLiveBtn, autoSrc);
         }
 
         // Carga de prédicas con sistema de fallback inteligente (múltiples servicios API)
