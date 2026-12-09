@@ -987,7 +987,7 @@
                 const mins = nowNY.getHours() * 60 + nowNY.getMinutes();
 
                 const startMins = 11 * 60;       // 11:00 AM
-                const endMins = 13 * 60 + 30;  // 1:30 PM
+                const endMins = 12 * 60 + 30;  // 12:30 PM
 
                 return day === 0 && mins >= startMins && mins <= endMins;
             } catch (e) {
